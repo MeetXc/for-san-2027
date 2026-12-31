@@ -28,6 +28,19 @@
   const openEnvelopeBtn = document.getElementById("open-envelope-btn");
   const replayFireworksBtn = document.getElementById("replay-fireworks-btn");
 
+  // Audio player elements
+  const bgMusic = document.getElementById("bg-music");
+  const vinylDisc = document.getElementById("vinyl-disc");
+  const cardPlayBtn = document.getElementById("card-play-btn");
+  const audioProgressBar = document.getElementById("audio-progress-bar");
+  const audioProgressFill = document.getElementById("audio-progress-fill");
+  const audioTimeEl = document.getElementById("audio-time");
+  const floatingMusicBtn = document.getElementById("floating-music-btn");
+  const floatingMusicLabel = document.getElementById("floating-music-label");
+
+  let wasPlayingBeforeVideo = false;
+  let userPausedMusic = false;
+
   const lightbox = document.getElementById("lightbox");
   const lightboxImg = document.getElementById("lightbox-img");
   const lightboxVideo = document.getElementById("lightbox-video");
@@ -87,13 +100,15 @@
       });
     }
 
-    // Song card
+    // Song card + Audio source
     if (cfg.song) {
       document.getElementById("song-title").textContent = cfg.song.title;
       document.getElementById("song-artist").textContent = cfg.song.artist;
       document.getElementById("song-note").textContent = cfg.song.note;
-      document.getElementById("song-spotify").href = cfg.song.spotifyUrl;
-      document.getElementById("song-youtube").href = cfg.song.youtubeUrl;
+      if (cfg.song.src && bgMusic) {
+        bgMusic.src = cfg.song.src;
+        bgMusic.volume = 0.85;
+      }
     }
 
     // Letter
@@ -275,7 +290,96 @@
     cdSeconds.textContent = pad(seconds);
   }
 
+  // ------------------------------------------------------------
+  // 2B. BACKGROUND SONG AUTOPLAY & CONTROLS
+  // ------------------------------------------------------------
+  function formatTime(sec) {
+    if (!Number.isFinite(sec) || sec < 0) return "0:00";
+    const m = Math.floor(sec / 60);
+    const s = Math.floor(sec % 60);
+    return `${m}:${String(s).padStart(2, "0")}`;
+  }
+
+  function syncMusicUI() {
+    const isPlaying = bgMusic && !bgMusic.paused;
+    if (vinylDisc) vinylDisc.classList.toggle("paused", !isPlaying);
+    if (cardPlayBtn) cardPlayBtn.textContent = isPlaying ? "⏸ Pause Song" : "▶ Play Song";
+    if (floatingMusicBtn) {
+      floatingMusicBtn.classList.remove("hidden");
+      floatingMusicBtn.classList.toggle("playing", isPlaying);
+    }
+    if (floatingMusicLabel) {
+      floatingMusicLabel.textContent = isPlaying ? "Playing: I Like Her" : "Tap to Play Song";
+    }
+  }
+
+  function startMusic() {
+    if (!bgMusic || !bgMusic.src || userPausedMusic) return;
+    const promise = bgMusic.play();
+    if (promise && typeof promise.then === "function") {
+      promise
+        .then(() => syncMusicUI())
+        .catch(() => {
+          // Browser blocked unmuted autoplay before first gesture — unlock on first tap!
+          syncMusicUI();
+        });
+    }
+  }
+
+  function toggleMusic() {
+    if (!bgMusic || !bgMusic.src) return;
+    if (bgMusic.paused) {
+      userPausedMusic = false;
+      bgMusic.play().then(syncMusicUI).catch(() => {});
+    } else {
+      userPausedMusic = true;
+      bgMusic.pause();
+      syncMusicUI();
+    }
+  }
+
+  if (cardPlayBtn) cardPlayBtn.addEventListener("click", toggleMusic);
+  if (floatingMusicBtn) floatingMusicBtn.addEventListener("click", toggleMusic);
+
+  if (bgMusic) {
+    bgMusic.addEventListener("play", syncMusicUI);
+    bgMusic.addEventListener("pause", syncMusicUI);
+    bgMusic.addEventListener("timeupdate", () => {
+      if (!bgMusic.duration) return;
+      const pct = (bgMusic.currentTime / bgMusic.duration) * 100;
+      if (audioProgressFill) audioProgressFill.style.width = `${pct}%`;
+      if (audioTimeEl) {
+        audioTimeEl.textContent = `${formatTime(bgMusic.currentTime)} / ${formatTime(bgMusic.duration)}`;
+      }
+    });
+    bgMusic.addEventListener("loadedmetadata", () => {
+      if (audioTimeEl) {
+        audioTimeEl.textContent = `0:00 / ${formatTime(bgMusic.duration)}`;
+      }
+    });
+  }
+
+  if (audioProgressBar) {
+    audioProgressBar.addEventListener("click", (e) => {
+      if (!bgMusic || !bgMusic.duration) return;
+      const rect = audioProgressBar.getBoundingClientRect();
+      const ratio = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
+      bgMusic.currentTime = ratio * bgMusic.duration;
+    });
+  }
+
+  // Try starting music on very first tap/click anywhere on the page
+  function unlockAudioOnFirstGesture() {
+    if (bgMusic && bgMusic.paused && !userPausedMusic) {
+      startMusic();
+    }
+  }
+  window.addEventListener("pointerdown", unlockAudioOnFirstGesture, { once: true });
+  window.addEventListener("keydown", unlockAudioOnFirstGesture, { once: true });
+
   openEnvelopeBtn.addEventListener("click", () => {
+    userPausedMusic = false;
+    startMusic();
     openEnvelopeBtn.classList.add("opening");
     launchCelebrationBurst(4);
     setTimeout(() => {
@@ -323,11 +427,19 @@
     lightboxVideo.load();
 
     if (item.type === "video") {
+      if (bgMusic && !bgMusic.paused) {
+        wasPlayingBeforeVideo = true;
+        bgMusic.pause();
+      }
       lightboxImg.classList.add("hidden");
       lightboxVideo.classList.remove("hidden");
       lightboxVideo.src = item.src;
       lightboxVideo.play().catch(() => {});
     } else {
+      if (wasPlayingBeforeVideo && !userPausedMusic && bgMusic && bgMusic.paused) {
+        wasPlayingBeforeVideo = false;
+        bgMusic.play().catch(() => {});
+      }
       lightboxVideo.classList.add("hidden");
       lightboxImg.classList.remove("hidden");
       lightboxImg.src = item.src;
@@ -349,6 +461,10 @@
     lightboxVideo.pause();
     lightbox.classList.add("hidden");
     document.body.style.overflow = "";
+    if (wasPlayingBeforeVideo && !userPausedMusic && bgMusic && bgMusic.paused) {
+      wasPlayingBeforeVideo = false;
+      bgMusic.play().catch(() => {});
+    }
   }
 
   function stepLightbox(delta) {
@@ -470,6 +586,7 @@
   // ------------------------------------------------------------
   bindTextContent();
   createStars();
+  startMusic();
 
   if (Date.now() >= unlockTimestamp) {
     hasUnlocked = true;
