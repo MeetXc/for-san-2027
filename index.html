@@ -124,21 +124,24 @@
     <!-- Mac DeMarco Song Card -->
     <section class="section song-section" aria-label="San's Favorite Song">
       <div class="song-card">
-        <div class="vinyl-disc" aria-hidden="true">
+        <div class="vinyl-disc paused" id="vinyl-disc" aria-hidden="true">
           <div class="vinyl-label">🎀</div>
         </div>
         <div class="song-info">
-          <span class="song-kicker">🎧 Playing in my head whenever I think of you</span>
+          <span class="song-kicker">🎧 Now Playing For San</span>
           <h2 class="song-title" id="song-title">20191009 I Like Her</h2>
           <p class="song-artist" id="song-artist">Mac DeMarco</p>
           <p class="song-note" id="song-note"></p>
-          <div class="song-links">
-            <a id="song-spotify" href="#" target="_blank" rel="noopener noreferrer" class="song-btn spotify">
-              Play on Spotify 🎵
-            </a>
-            <a id="song-youtube" href="#" target="_blank" rel="noopener noreferrer" class="song-btn youtube">
-              Play on YouTube ▶
-            </a>
+          <div class="audio-controls">
+            <button id="card-play-btn" class="song-btn play-main" type="button">
+              ▶ Play Song
+            </button>
+            <div class="audio-progress-wrap">
+              <div class="audio-progress-bar" id="audio-progress-bar">
+                <div class="audio-progress-fill" id="audio-progress-fill"></div>
+              </div>
+              <span class="audio-time" id="audio-time">0:00 / 0:00</span>
+            </div>
           </div>
         </div>
       </div>
@@ -219,6 +222,13 @@
     </figure>
     <button id="lightbox-next" class="lightbox-nav next" type="button" aria-label="Next memory">&#8250;</button>
   </div>
+
+  <!-- Background Music Audio Element & Floating Player -->
+  <audio id="bg-music" preload="auto" loop playsinline></audio>
+  <button id="floating-music-btn" class="floating-music-btn hidden" type="button" aria-label="Toggle music">
+    <span class="music-dot" aria-hidden="true">🎵</span>
+    <span id="floating-music-label">Playing: I Like Her</span>
+  </button>
 
   <script src="config.js"></script>
   <script src="app.js"></script>
