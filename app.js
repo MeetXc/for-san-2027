@@ -32,12 +32,14 @@
   const bgMusic = document.getElementById("bg-music");
   const vinylDisc = document.getElementById("vinyl-disc");
   const cardPlayBtn = document.getElementById("card-play-btn");
+  const lockMusicBtn = document.getElementById("lock-music-btn");
   const audioProgressBar = document.getElementById("audio-progress-bar");
   const audioProgressFill = document.getElementById("audio-progress-fill");
   const audioTimeEl = document.getElementById("audio-time");
   const floatingMusicBtn = document.getElementById("floating-music-btn");
   const floatingMusicLabel = document.getElementById("floating-music-label");
 
+  let currentTrackMode = null; // "waiting" | "unlocked"
   let wasPlayingBeforeVideo = false;
   let userPausedMusic = false;
 
@@ -100,15 +102,14 @@
       });
     }
 
-    // Song card + Audio source
+    // Song card metadata
     if (cfg.song) {
       document.getElementById("song-title").textContent = cfg.song.title;
       document.getElementById("song-artist").textContent = cfg.song.artist;
       document.getElementById("song-note").textContent = cfg.song.note;
-      if (cfg.song.src && bgMusic) {
-        bgMusic.src = cfg.song.src;
-        bgMusic.volume = 0.85;
-      }
+    }
+    if (bgMusic) {
+      bgMusic.volume = 0.85;
     }
 
     // Letter
@@ -249,12 +250,14 @@
     lockScreen.classList.remove("hidden");
     envelopeScreen.classList.add("hidden");
     giftPage.classList.add("hidden");
+    switchTrack("waiting", !userPausedMusic);
   }
 
   function showEnvelopeState() {
     lockScreen.classList.add("hidden");
     envelopeScreen.classList.remove("hidden");
     giftPage.classList.add("hidden");
+    switchTrack("unlocked", !userPausedMusic);
     launchCelebrationBurst(3);
   }
 
@@ -262,6 +265,7 @@
     lockScreen.classList.add("hidden");
     envelopeScreen.classList.add("hidden");
     giftPage.classList.remove("hidden");
+    switchTrack("unlocked", !userPausedMusic);
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
@@ -300,16 +304,50 @@
     return `${m}:${String(s).padStart(2, "0")}`;
   }
 
+  function getTrackInfo(mode) {
+    if (mode === "waiting" && cfg.waitingSong) return cfg.waitingSong;
+    return cfg.song;
+  }
+
+  function switchTrack(mode, autoPlay = true) {
+    if (!bgMusic) return;
+    const track = getTrackInfo(mode);
+    if (!track || !track.src) return;
+
+    if (currentTrackMode !== mode) {
+      currentTrackMode = mode;
+      bgMusic.pause();
+      bgMusic.src = track.src;
+      bgMusic.currentTime = 0;
+      if (audioProgressFill) audioProgressFill.style.width = "0%";
+      if (audioTimeEl) audioTimeEl.textContent = "0:00 / 0:00";
+    }
+
+    if (autoPlay && !userPausedMusic) {
+      startMusic();
+    } else {
+      syncMusicUI();
+    }
+  }
+
   function syncMusicUI() {
     const isPlaying = bgMusic && !bgMusic.paused;
-    if (vinylDisc) vinylDisc.classList.toggle("paused", !isPlaying);
+    const track = getTrackInfo(currentTrackMode || "unlocked");
+    const shortTitle = currentTrackMode === "waiting" ? "Waiting Song" : "I Like Her";
+
+    if (vinylDisc) vinylDisc.classList.toggle("paused", !isPlaying || currentTrackMode !== "unlocked");
     if (cardPlayBtn) cardPlayBtn.textContent = isPlaying ? "⏸ Pause Song" : "▶ Play Song";
+    if (lockMusicBtn) {
+      lockMusicBtn.textContent = isPlaying ? "⏸ Pause Music 🎵" : "▶ Play Waiting Song 🎵";
+    }
     if (floatingMusicBtn) {
       floatingMusicBtn.classList.remove("hidden");
       floatingMusicBtn.classList.toggle("playing", isPlaying);
     }
     if (floatingMusicLabel) {
-      floatingMusicLabel.textContent = isPlaying ? "Playing: I Like Her" : "Tap to Play Song";
+      floatingMusicLabel.textContent = isPlaying
+        ? `Pause: ${shortTitle}`
+        : `Play: ${track ? shortTitle : "Song"}`;
     }
   }
 
@@ -320,7 +358,6 @@
       promise
         .then(() => syncMusicUI())
         .catch(() => {
-          // Browser blocked unmuted autoplay before first gesture — unlock on first tap!
           syncMusicUI();
         });
     }
@@ -339,6 +376,7 @@
   }
 
   if (cardPlayBtn) cardPlayBtn.addEventListener("click", toggleMusic);
+  if (lockMusicBtn) lockMusicBtn.addEventListener("click", toggleMusic);
   if (floatingMusicBtn) floatingMusicBtn.addEventListener("click", toggleMusic);
 
   if (bgMusic) {
@@ -368,8 +406,11 @@
     });
   }
 
-  // Try starting music on very first tap/click anywhere on the page
-  function unlockAudioOnFirstGesture() {
+  // Try starting music on very first tap/click anywhere on the page (except Play/Pause buttons)
+  function unlockAudioOnFirstGesture(e) {
+    if (e && e.target && e.target.closest && e.target.closest("#lock-music-btn, #card-play-btn, #floating-music-btn")) {
+      return;
+    }
     if (bgMusic && bgMusic.paused && !userPausedMusic) {
       startMusic();
     }
@@ -586,7 +627,6 @@
   // ------------------------------------------------------------
   bindTextContent();
   createStars();
-  startMusic();
 
   if (Date.now() >= unlockTimestamp) {
     hasUnlocked = true;
