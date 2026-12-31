@@ -17,14 +17,14 @@ const GIFT_CONFIG = {
   lockTeasers: [
     "Shhh San... no peeking before 12:00 AM! 🤫🎀",
     "Bro fr tho, wait till midnight — worth it hai 💕",
-    "Changu Mangu's first New Year loading... 🎆✨",
+    "Our first New Year together loading... 🎆✨",
     "Grab a Mogu Mogu & don't get pissed off waiting 🧃😂",
     "Miles apart tonight, Siliguri soon 🌸🌙"
   ],
 
   // Hero subtitle after unlocking
   heroSubtitle:
-    "Miles apart since 6th September 2026, yet you're the closest person to my heart. Happy first New Year to my favorite Changu Mangu — Siliguri, I'm coming for you in 2027.",
+    "Miles apart since 6th September 2026, yet you're the closest person to my heart. Happy first New Year, San — Siliguri, I'm coming for you in 2027.",
 
   // Waiting / Lock screen song (before 12:00 AM)
   waitingSong: {
@@ -49,7 +49,7 @@ const GIFT_CONFIG = {
     "🍜 Wai Wai & Noodles",
     "🧃 Mogu Mogu",
     "🎸 Mac DeMarco",
-    "💞 Changu Mangu",
+    "💌 Miles Apart",
     "📍 Siliguri 2027"
   ],
 
@@ -59,13 +59,13 @@ const GIFT_CONFIG = {
     salutation: "My Dearest San,",
     paragraphs: [
       "Happy New Year, Sandhya! Bro fr tho, I can't believe we're stepping into 2027 together. Even though we're miles apart tonight and haven't had our first real-life date yet, you've somehow made the last few months since 6th September 2026 the happiest part of my whole year.",
-      "Being long-distance isn't always easy, but with you it feels so worth it. From our Changu Mangu moments to you casually hitting me with \"you bitchh\" or \"dont piss me off\" and still somehow being the cutest human on planet Earth — nobody makes me smile the way you do.",
+      "Being long-distance isn't always easy, but with you it feels so worth it. From our late-night talks to you casually hitting me with \"you bitchh\" or \"dont piss me off\" and still somehow being the cutest human on planet Earth — nobody makes me smile the way you do.",
       "You have this soft, art-and-craft magic about you that makes everything prettier — just like your favorite pink skies and fresh lilies. I love how excited you get over noodles, Wai Wai, a cold Mogu Mogu, and Mac DeMarco playing in the background.",
       "Every time \"20191009 I Like Her\" plays, it reminds me of you — except \"I like her\" isn't even close. I adore you, San. And my biggest, happiest wish for 2027? Coming to Siliguri to finally meet you for the VERY FIRST TIME, hand you fresh lilies myself, and go on our first real noodle & Mogu Mogu date.",
-      "Thank you for choosing me every day across the distance. Here's to 2027 — the year Changu Mangu finally meets in Siliguri."
+      "Thank you for choosing me every day across the distance. Here's to 2027 — the year we finally meet in Siliguri."
     ],
     closing: "Always & completely yours,",
-    ps: "P.S. Scroll down for our timeline, a Changu Mangu Love Jar, Siliguri Date Coupons & my favorite gallery of you 📸🎬💕"
+    ps: "P.S. Scroll down for our timeline, a Jar of Reasons, Siliguri Date Coupons & my favorite gallery of you 📸🎬💕"
   },
 
   // Our Long-Distance Story Timeline
@@ -73,7 +73,7 @@ const GIFT_CONFIG = {
     {
       date: "6 Sep 2026",
       emoji: "💞",
-      title: "Changu Mangu Era Begins",
+      title: "The Day We Started",
       desc: "The day we started dating — distance stopped mattering and my whole world turned pink."
     },
     {
@@ -96,11 +96,11 @@ const GIFT_CONFIG = {
     }
   ],
 
-  // Interactive "Changu Mangu Love Jar" Notes (tap the jar to pull one!)
+  // Interactive "Jar of Reasons" Notes (tap the jar to pull one!)
   jarNotes: [
     "Bro fr tho, how did I get lucky enough to call you mine? 🎀",
     "Even when you hit me with \"dont piss me off\" or \"you bitchh\", I'm literally just sitting here smiling like an idiot 😭💕",
-    "Changu Mangu forever — distance has nothing on us 💞",
+    "P.S. Happy New Year to Changu & Mangu too 👀😂",
     "Counting down every single day until I finally see you in Siliguri 🚂🌸",
     "I'm bringing you the prettiest bouquet of fresh lilies the day we meet 🤍",
     "Our first real-life date WILL involve Wai Wai, noodles, and cold Mogu Mogu — non-negotiable 🍜🧃",
@@ -213,7 +213,7 @@ const GIFT_CONFIG = {
     {
       type: "image",
       src: "photos/san-8.jpeg",
-      caption: "Changu Mangu's better half 💌",
+      caption: "Saving this one in my heart forever 💌",
       tag: "Since 6 Sep"
     },
     {
@@ -250,7 +250,7 @@ const GIFT_CONFIG = {
     {
       frontEmoji: "🚂",
       frontTitle: "Siliguri 2027",
-      backText: "Distance is temporary, Changu Mangu is forever. Coming to Siliguri to finally hold your hand in 2027 💕"
+      backText: "Distance is temporary, us is forever. Coming to Siliguri to finally hold your hand in 2027 💕"
     }
   ]
 };
