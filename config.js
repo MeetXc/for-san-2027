@@ -30,7 +30,14 @@ const GIFT_CONFIG = {
   heroSubtitle:
     "Ever since 6th September 2026, you've painted my whole world in the prettiest shade of pink. Here's to stepping into 2027 with you, my favorite person.",
 
-  // Her favorite song card + background music
+  // Waiting / Lock screen song (before 12:00 AM)
+  waitingSong: {
+    title: "Cigarettes out the Window",
+    artist: "TV Girl",
+    src: "audio/waiting-song.mp3"
+  },
+
+  // Unlocked page song (at & after 12:00 AM)
   song: {
     title: "20191009 I Like Her",
     artist: "Mac DeMarco",
