@@ -30,13 +30,12 @@ const GIFT_CONFIG = {
   heroSubtitle:
     "Ever since 6th September 2026, you've painted my whole world in the prettiest shade of pink. Here's to stepping into 2027 with you, my favorite person.",
 
-  // Her favorite song card
+  // Her favorite song card + background music
   song: {
     title: "20191009 I Like Her",
     artist: "Mac DeMarco",
-    note: "Press play on your favorite song before you read my letter 🎧🎀",
-    spotifyUrl: "https://open.spotify.com/search/20191009%20I%20Like%20Her%20Mac%20DeMarco",
-    youtubeUrl: "https://www.youtube.com/results?search_query=20191009+I+Like+Her+Mac+DeMarco"
+    src: "audio/i-like-her.mp3",
+    note: "Your favorite song — playing just for you, San 🎧🎀"
   },
 
   // Little scrapbook stickers of her favorite things
