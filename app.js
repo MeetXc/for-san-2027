@@ -189,6 +189,127 @@
       card.addEventListener("click", () => card.classList.toggle("flipped"));
       notesGrid.appendChild(card);
     });
+
+    // LDR Story Timeline
+    const timelineList = document.getElementById("timeline-list");
+    if (timelineList && cfg.timeline) {
+      timelineList.innerHTML = "";
+      cfg.timeline.forEach((step, idx) => {
+        const item = document.createElement("div");
+        item.className = `timeline-item${idx === cfg.timeline.length - 1 ? " highlight" : ""}`;
+        item.innerHTML = `
+          <span class="timeline-dot" aria-hidden="true"></span>
+          <div class="timeline-card">
+            <span class="timeline-date">${step.emoji} ${step.date}</span>
+            <h3 class="timeline-title">${step.title}</h3>
+            <p class="timeline-desc">${step.desc}</p>
+          </div>
+        `;
+        timelineList.appendChild(item);
+      });
+    }
+
+    // Siliguri 2027 Date Coupons
+    const couponsGrid = document.getElementById("coupons-grid");
+    if (couponsGrid && cfg.coupons) {
+      couponsGrid.innerHTML = "";
+      let claimedMap = {};
+      try {
+        claimedMap = JSON.parse(localStorage.getItem("san_claimed_coupons") || "{}");
+      } catch (_) {}
+
+      cfg.coupons.forEach((c) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `coupon-ticket${claimedMap[c.id] ? " claimed" : ""}`;
+        btn.innerHTML = `
+          <span class="coupon-stamp">CLAIMED ✓</span>
+          <div class="coupon-top">
+            <span class="coupon-emoji">${c.emoji}</span>
+            <span class="coupon-badge">${c.badge}</span>
+          </div>
+          <h3 class="coupon-title">${c.title}</h3>
+          <p class="coupon-desc">${c.desc}</p>
+          <span class="coupon-action">${claimedMap[c.id] ? "Saved for Siliguri 💕" : "Tap to claim 🎟️"}</span>
+        `;
+        btn.addEventListener("click", () => {
+          const isNowClaimed = btn.classList.toggle("claimed");
+          claimedMap[c.id] = isNowClaimed;
+          try {
+            localStorage.setItem("san_claimed_coupons", JSON.stringify(claimedMap));
+          } catch (_) {}
+          btn.querySelector(".coupon-action").textContent = isNowClaimed
+            ? "Saved for Siliguri 💕"
+            : "Tap to claim 🎟️";
+          if (isNowClaimed) launchCelebrationBurst(1);
+        });
+        couponsGrid.appendChild(btn);
+      });
+    }
+  }
+
+  // Interactive Changu Mangu Love Jar
+  const loveJarBtn = document.getElementById("love-jar-btn");
+  const jarNoteCard = document.getElementById("jar-note-card");
+  const jarNoteText = document.getElementById("jar-note-text");
+  const jarNoteCounter = document.getElementById("jar-note-counter");
+  let jarIndex = 0;
+
+  if (loveJarBtn && cfg.jarNotes && cfg.jarNotes.length) {
+    if (jarNoteCounter) jarNoteCounter.textContent = `Note 0 / ${cfg.jarNotes.length}`;
+    loveJarBtn.addEventListener("click", () => {
+      loveJarBtn.classList.remove("shaking");
+      void loveJarBtn.offsetWidth;
+      loveJarBtn.classList.add("shaking");
+
+      const note = cfg.jarNotes[jarIndex % cfg.jarNotes.length];
+      jarIndex = (jarIndex % cfg.jarNotes.length) + 1;
+
+      if (jarNoteCounter) jarNoteCounter.textContent = `Note ${jarIndex} / ${cfg.jarNotes.length}`;
+      if (jarNoteText) jarNoteText.textContent = note;
+      if (jarNoteCard) {
+        jarNoteCard.classList.remove("pop");
+        void jarNoteCard.offsetWidth;
+        jarNoteCard.classList.add("pop");
+      }
+    });
+  }
+
+  // Floating Pink Lily Petals
+  function createPetals() {
+    const layer = document.getElementById("petals-layer");
+    if (!layer) return;
+    const count = 16;
+    for (let i = 0; i < count; i++) {
+      const petal = document.createElement("span");
+      petal.className = "petal";
+      petal.style.left = `${Math.random() * 100}%`;
+      petal.style.setProperty("--fall-dur", `${(10 + Math.random() * 9).toFixed(1)}s`);
+      petal.style.setProperty("--fall-delay", `${(-Math.random() * 14).toFixed(1)}s`);
+      petal.style.setProperty("--sway", `${(Math.random() * 90 - 45).toFixed(0)}px`);
+      layer.appendChild(petal);
+    }
+  }
+
+  // Smooth Scroll-Reveal Observer
+  function setupRevealAnimations() {
+    const els = document.querySelectorAll(".reveal");
+    if (!("IntersectionObserver" in window)) {
+      els.forEach((el) => el.classList.add("visible"));
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08 }
+    );
+    els.forEach((el) => observer.observe(el));
   }
 
   // ------------------------------------------------------------
@@ -627,6 +748,8 @@
   // ------------------------------------------------------------
   bindTextContent();
   createStars();
+  createPetals();
+  setupRevealAnimations();
 
   if (Date.now() >= unlockTimestamp) {
     hasUnlocked = true;
