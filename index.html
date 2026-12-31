@@ -102,15 +102,35 @@
   </section>
 
   <!-- ========================================================
-       STATE 3: UNLOCKED GIFT PAGE (Letter + Photo & Video Wall)
+       STATE 3: UNLOCKED GIFT PAGE
        ======================================================== -->
   <main id="gift-page" class="gift-page hidden">
+    <!-- Floating Pink Lily Petals Layer -->
+    <div id="petals-layer" class="petals-layer" aria-hidden="true"></div>
+
     <!-- Hero -->
     <header class="hero">
+      <!-- Delicate Hand-Drawn Lily Accent -->
+      <svg class="hero-lily" viewBox="0 0 120 70" aria-hidden="true">
+        <g fill="none" stroke="#ec5b88" stroke-width="1.6" stroke-linecap="round" opacity="0.72">
+          <path d="M60 62 C60 44, 60 32, 60 16" />
+          <path d="M60 36 C44 26, 30 16, 22 24 C32 34, 46 38, 60 36 Z" fill="#ffd9e8" />
+          <path d="M60 36 C76 26, 90 16, 98 24 C88 34, 74 38, 60 36 Z" fill="#ffd9e8" />
+          <path d="M60 34 C46 18, 44 6, 60 4 C76 6, 74 18, 60 34 Z" fill="#fff0f6" />
+          <path d="M60 46 C48 44, 38 50, 34 56 C44 56, 52 52, 60 46 Z" fill="#ffe6f0" />
+          <path d="M60 46 C72 44, 82 50, 86 56 C76 56, 68 52, 60 46 Z" fill="#ffe6f0" />
+          <circle cx="60" cy="22" r="2.2" fill="#e5a972" stroke="none" />
+          <circle cx="54" cy="26" r="1.8" fill="#e5a972" stroke="none" />
+          <circle cx="66" cy="26" r="1.8" fill="#e5a972" stroke="none" />
+        </g>
+      </svg>
+
       <div class="hero-pills-row">
         <span class="hero-pill">🎀 January 1, <span data-bind="newYear">2027</span></span>
         <span class="hero-pill soft" id="days-together-pill">💕 Since 6 Sep 2026</span>
+        <span class="hero-pill soft">💞 Changu Mangu</span>
       </div>
+
       <h1 class="hero-title">
         Happy New Year,<br />
         <span class="highlight-name" data-bind="herFullName">Sandhya</span> 🌸
@@ -127,7 +147,7 @@
     </header>
 
     <!-- Mac DeMarco Song Card -->
-    <section class="section song-section" aria-label="San's Favorite Song">
+    <section class="section song-section reveal" aria-label="San's Favorite Song">
       <div class="song-card">
         <div class="vinyl-disc paused" id="vinyl-disc" aria-hidden="true">
           <div class="vinyl-label">🎀</div>
@@ -153,7 +173,7 @@
     </section>
 
     <!-- Love Letter Section -->
-    <section id="letter-section" class="section letter-section">
+    <section id="letter-section" class="section letter-section reveal">
       <div class="letter-paper">
         <div class="letter-tape top-left" aria-hidden="true"></div>
         <div class="letter-tape top-right" aria-hidden="true"></div>
@@ -161,7 +181,7 @@
         <div class="letter-header">
           <div>
             <span class="letter-date" id="letter-date"></span>
-            <span class="letter-lily-tag">🌸 Lilies &amp; Pink Skies</span>
+            <span class="letter-lily-tag">🌸 Lilies, Pink Skies &amp; Changu Mangu</span>
           </div>
           <span class="postage-stamp" aria-hidden="true">
             <span>2027</span>
@@ -175,25 +195,71 @@
 
         <div class="letter-footer">
           <p class="letter-closing" id="letter-closing"></p>
-          <p class="letter-signature" data-bind="yourName">Yours Forever 💕</p>
+          <p class="letter-signature" data-bind="yourName">Meet 💕</p>
           <p class="letter-ps" id="letter-ps"></p>
         </div>
       </div>
     </section>
 
+    <!-- Our LDR Story Timeline -->
+    <section id="timeline-section" class="section timeline-section reveal">
+      <div class="section-heading">
+        <span class="section-kicker">🗓️ Miles Apart, Hearts Together</span>
+        <h2>Our Changu Mangu Timeline</h2>
+        <p class="section-desc">From 6 Sep 2026 all the way to our first meet in Siliguri 🚂🌸</p>
+      </div>
+      <div id="timeline-list" class="timeline-list"></div>
+    </section>
+
+    <!-- Interactive Changu Mangu Love Jar -->
+    <section id="jar-section" class="section jar-section reveal">
+      <div class="section-heading">
+        <span class="section-kicker">🫙 Tap The Jar</span>
+        <h2>Changu Mangu's Jar of Reasons</h2>
+        <p class="section-desc">Tap the pink jar to pull out a cute note (10 hidden inside!) 💌</p>
+      </div>
+
+      <div class="jar-stage">
+        <button id="love-jar-btn" class="love-jar-btn" type="button" aria-label="Pull a love note from the jar">
+          <span class="jar-lid"></span>
+          <span class="jar-body">
+            <span class="jar-hearts">💕 🌸 🎀<br />💌 💗 ✨</span>
+            <span class="jar-label">Tap me, San!</span>
+          </span>
+        </button>
+
+        <div class="jar-note-card" id="jar-note-card" aria-live="polite">
+          <span class="jar-note-tag" id="jar-note-counter">Note 0 / 10</span>
+          <p class="jar-note-text" id="jar-note-text">
+            Tap the pink jar to pull out your first little note, San! 🎀💕
+          </p>
+        </div>
+      </div>
+    </section>
+
     <!-- Photo & Video Scrapbook Gallery Section -->
-    <section id="gallery-section" class="section gallery-section">
+    <section id="gallery-section" class="section gallery-section reveal">
       <div class="section-heading">
         <span class="section-kicker">📸 San's Scrapbook Wall</span>
         <h2>My Favorite Photos &amp; Videos of You</h2>
-        <p class="section-desc">Tap any polaroid to view full-screen (videos play with sound!) 🎀✨</p>
+        <p class="section-desc">Tap any polaroid to view full-screen (swipe left/right!) 🎀✨</p>
       </div>
 
       <div id="polaroid-grid" class="polaroid-grid"></div>
     </section>
 
+    <!-- Interactive Siliguri 2027 Date Coupon Book -->
+    <section id="coupons-section" class="section coupons-section reveal">
+      <div class="section-heading">
+        <span class="section-kicker">🎟️ Siliguri First-Meet Edition</span>
+        <h2>Your 2027 Date Coupon Book</h2>
+        <p class="section-desc">Tap any pink ticket to claim it for when I come to Siliguri! 🌸</p>
+      </div>
+      <div id="coupons-grid" class="coupons-grid"></div>
+    </section>
+
     <!-- Cute Flip Notes Section -->
-    <section id="notes-section" class="section notes-section">
+    <section id="notes-section" class="section notes-section reveal">
       <div class="section-heading">
         <span class="section-kicker">💌 Little 2027 Promises</span>
         <h2>Tap Each Card, <span data-bind="herName">San</span></h2>
@@ -203,10 +269,10 @@
     </section>
 
     <!-- Footer Finale -->
-    <footer class="gift-footer">
+    <footer class="gift-footer reveal">
       <p class="footer-heart">🌸🎀💕</p>
-      <h3>Here's to <span data-bind="newYear">2027</span> &amp; forever with you, <span data-bind="herName">San</span></h3>
-      <p class="footer-small">Handcrafted with all my heart by <span data-bind="yourName">Meet 💕</span> for <span data-bind="herFullName">Sandhya</span> — since 6 Sep 2026.</p>
+      <h3>Here's to <span data-bind="newYear">2027</span> &amp; finally meeting you in Siliguri, <span data-bind="herName">San</span></h3>
+      <p class="footer-small">Handcrafted with all my heart by <span data-bind="yourName">Meet 💕</span> for <span data-bind="herFullName">Sandhya</span> — Changu Mangu since 6 Sep 2026.</p>
       <button id="replay-fireworks-btn" class="cute-pill-btn light" type="button">
         Launch Pink Fireworks 🎆🎀
       </button>
