@@ -323,6 +323,36 @@ body {
   opacity: 0.95;
 }
 
+.lock-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.lock-music-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid rgba(255, 204, 224, 0.42);
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffeaf2;
+  padding: 10px 20px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  transition: transform 0.18s ease, background 0.18s ease;
+}
+
+.lock-music-btn:hover {
+  background: rgba(255, 255, 255, 0.22);
+  transform: translateY(-2px);
+}
+
 /* ============================================================
    STATE 2: MIDNIGHT ENVELOPE REVEAL
    ============================================================ */
